@@ -44,7 +44,7 @@ from ._generated.models.warning import Warning as ApiWarning
 from .errors import JobFailedError, JobTimeoutError, SculdocError, error_from_response
 from .sign import Sign
 
-__version__ = '0.4.0'
+__version__ = '0.5.0'
 
 VersionRef = int | Literal['latest']
 """A version number, or `'latest'` (accepted with the warning `version.latest`; pin a number in production)."""

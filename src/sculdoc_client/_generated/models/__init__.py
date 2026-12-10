@@ -108,6 +108,7 @@ from sculdoc_client._generated.models.sign_envelope_placed import SignEnvelopePl
 from sculdoc_client._generated.models.sign_envelope_placed_created_by import SignEnvelopePlacedCreatedBy
 from sculdoc_client._generated.models.sign_envelope_placed_document import SignEnvelopePlacedDocument
 from sculdoc_client._generated.models.sign_envelope_status import SignEnvelopeStatus
+from sculdoc_client._generated.models.sign_envelope_update import SignEnvelopeUpdate
 from sculdoc_client._generated.models.sign_event import SignEvent
 from sculdoc_client._generated.models.sign_event_actor import SignEventActor
 from sculdoc_client._generated.models.sign_field import SignField
@@ -144,6 +145,7 @@ from sculdoc_client._generated.models.sign_recipient_appearance import SignRecip
 from sculdoc_client._generated.models.sign_recipient_attestation import SignRecipientAttestation
 from sculdoc_client._generated.models.sign_recipient_input import SignRecipientInput
 from sculdoc_client._generated.models.sign_recipient_status import SignRecipientStatus
+from sculdoc_client._generated.models.sign_recipient_update import SignRecipientUpdate
 from sculdoc_client._generated.models.sign_recipient_url import SignRecipientUrl
 from sculdoc_client._generated.models.sign_role import SignRole
 from sculdoc_client._generated.models.sign_verification import SignVerification

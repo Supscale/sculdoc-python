@@ -1,7 +1,7 @@
 [project]
 name = 'sculdoc-client'
 # version: synced from package.json
-version = '0.4.0'
+version = '0.5.0'
 description = 'Official Python client of the Sculdoc API: PDF documents from versioned templates, batches, data contracts, Sculdoc Sign (send PDFs for signature), webhooks'
 readme = 'README.md'
 requires-python = '>=3.10'

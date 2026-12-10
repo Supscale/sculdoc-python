@@ -31,6 +31,7 @@ from ._generated.models.sign_envelope_create import SignEnvelopeCreate
 from ._generated.models.sign_envelope_detail import SignEnvelopeDetail
 from ._generated.models.sign_envelope_placed import SignEnvelopePlaced
 from ._generated.models.sign_envelope_status import SignEnvelopeStatus
+from ._generated.models.sign_envelope_update import SignEnvelopeUpdate
 from ._generated.models.sign_field_input import SignFieldInput
 from ._generated.models.sign_fields_update import SignFieldsUpdate
 from ._generated.models.sign_fields_update_fields_inner import SignFieldsUpdateFieldsInner
@@ -47,9 +48,10 @@ if TYPE_CHECKING:
 
 PdfSource = bytes | bytearray | memoryview | str | os.PathLike[str]
 """A PDF: its bytes, or the path of the file (`str` or `Path`)."""
-SignDocumentVersion = Literal['final', 'prepared', 'original']
-"""A PDF of an envelope: `final` (sealed, evidence file attached, once completed), `prepared` (the document the
-recipients sign: page of signatures added, anchors masked) or `original` (as uploaded or rendered)."""
+SignDocumentVersion = Literal['final', 'current', 'prepared', 'original']
+"""A PDF of an envelope: `final` (sealed, evidence file attached, once completed), `current` (as it stands, with the
+signatures applied so far), `prepared` (the document the recipients sign: page of signatures added, anchors masked) or
+`original` (as uploaded or rendered)."""
 M = TypeVar('M', bound=BaseModel)
 
 
@@ -320,6 +322,24 @@ class Sign:
 	def send(self, envelope_id: str) -> SignEnvelope:
 		"""Sends a draft: each recipient (or the first group of a sequential order) receives their link."""
 		return self._client._call(self._api.send_sign_envelope, envelope_id)
+
+	def update(self, envelope_id: str, update: SignEnvelopeUpdate | Mapping[str, Any]) -> SignEnvelopePlaced:
+		"""Changes a draft before it is sent: its terms and, when given, the whole list of its recipients.
+
+		Args:
+			envelope_id: Id of the draft.
+			update: The terms changed (`title`, `message`, `recipients`…); the others stay as they are. A recipient
+				kept by its `id` keeps its fields; a missing one is removed with them.
+
+		Raises:
+			ConflictError: `sign.not_draft`, the envelope was already sent.
+		"""
+		body = _wire(update)
+		SignEnvelopeUpdate.from_dict(body)  # checked like the generated operations check their arguments
+		return _model(
+			SignEnvelopePlaced.from_json,
+			self._client._send_json('PATCH', f'/sign/envelopes/{_segment(envelope_id)}', body),
+		)
 
 	def set_fields(
 		self,

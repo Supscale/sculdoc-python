@@ -108,7 +108,7 @@ def api() -> Iterator[FakeApi]:
 			self.end_headers()
 			self.wfile.write(body)
 
-		do_GET = do_POST = do_PUT = do_DELETE = handle_any  # noqa: N815
+		do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = handle_any  # noqa: N815
 
 	server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
 	fake.url = f'http://127.0.0.1:{server.server_address[1]}/'
@@ -594,6 +594,18 @@ def test_sign_from_a_render_and_its_routes(api: FakeApi, client: SculdocClient) 
 	api.routes['DELETE', '/v1/sign/envelopes/env_1'] = lambda _: (204, {}, b'')
 	client.sign.delete('env_1')
 	assert api.seen[-1].method == 'DELETE'
+
+
+def test_sign_changes_a_draft_before_it_is_sent(api: FakeApi, client: SculdocClient) -> None:
+	api.routes['PATCH', '/v1/sign/envelopes/env_1'] = lambda _: answer(200, placed())
+	client.sign.update(
+		'env_1', {'title': 'Devis v2', 'recipients': [{'id': 'rcp_1', 'name': 'Ada', 'email': 'ada@example.com'}]}
+	)
+	assert (api.seen[-1].method, api.seen[-1].path) == ('PATCH', '/v1/sign/envelopes/env_1')
+	assert api.seen[-1].body == {
+		'title': 'Devis v2',
+		'recipients': [{'id': 'rcp_1', 'name': 'Ada', 'email': 'ada@example.com'}],
+	}
 
 
 def test_sign_verifies_a_signed_pdf_or_a_recorded_digest(api: FakeApi, client: SculdocClient) -> None:

@@ -137,6 +137,7 @@ __all__ = [
     "SignEnvelopePlacedCreatedBy",
     "SignEnvelopePlacedDocument",
     "SignEnvelopeStatus",
+    "SignEnvelopeUpdate",
     "SignEvent",
     "SignEventActor",
     "SignField",
@@ -173,6 +174,7 @@ __all__ = [
     "SignRecipientAttestation",
     "SignRecipientInput",
     "SignRecipientStatus",
+    "SignRecipientUpdate",
     "SignRecipientUrl",
     "SignRole",
     "SignVerification",
@@ -343,6 +345,7 @@ from sculdoc_client._generated.models.sign_envelope_placed import SignEnvelopePl
 from sculdoc_client._generated.models.sign_envelope_placed_created_by import SignEnvelopePlacedCreatedBy as SignEnvelopePlacedCreatedBy
 from sculdoc_client._generated.models.sign_envelope_placed_document import SignEnvelopePlacedDocument as SignEnvelopePlacedDocument
 from sculdoc_client._generated.models.sign_envelope_status import SignEnvelopeStatus as SignEnvelopeStatus
+from sculdoc_client._generated.models.sign_envelope_update import SignEnvelopeUpdate as SignEnvelopeUpdate
 from sculdoc_client._generated.models.sign_event import SignEvent as SignEvent
 from sculdoc_client._generated.models.sign_event_actor import SignEventActor as SignEventActor
 from sculdoc_client._generated.models.sign_field import SignField as SignField
@@ -379,6 +382,7 @@ from sculdoc_client._generated.models.sign_recipient_appearance import SignRecip
 from sculdoc_client._generated.models.sign_recipient_attestation import SignRecipientAttestation as SignRecipientAttestation
 from sculdoc_client._generated.models.sign_recipient_input import SignRecipientInput as SignRecipientInput
 from sculdoc_client._generated.models.sign_recipient_status import SignRecipientStatus as SignRecipientStatus
+from sculdoc_client._generated.models.sign_recipient_update import SignRecipientUpdate as SignRecipientUpdate
 from sculdoc_client._generated.models.sign_recipient_url import SignRecipientUrl as SignRecipientUrl
 from sculdoc_client._generated.models.sign_role import SignRole as SignRole
 from sculdoc_client._generated.models.sign_verification import SignVerification as SignVerification
