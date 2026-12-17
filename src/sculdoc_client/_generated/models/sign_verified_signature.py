@@ -33,7 +33,8 @@ class SignVerifiedSignature(BaseModel):
     valid: StrictBool = Field(description="Cryptography and certificate path at the time of the signature")
     trusted: StrictBool = Field(description="The certificate chains to a root of the platform")
     permitted: StrictBool = Field(description="What changed after this signature is permitted (signatures, validation data)")
-    kind: StrictStr = Field(description="`recipient`: a signature of a recipient, by a certificate of the Sculdoc Sign authority; `seal`: a seal of the platform (or another trusted signature); `timestamp`: a document timestamp; `other`: a signature we do not vouch for")
+    kind: StrictStr = Field(description="`recipient`: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; `seal`: a seal of the platform (or another trusted signature); `timestamp`: a document timestamp; `other`: a signature we do not vouch for")
+    signed_with: Optional[StrictStr] = Field(description="For a signature of a recipient: `recipient`, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); `platform`, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds", alias="signedWith")
     var_field: StrictStr = Field(alias="field")
     name: Optional[StrictStr]
     email: Optional[StrictStr]
@@ -44,13 +45,23 @@ class SignVerifiedSignature(BaseModel):
     envelope_id: Optional[StrictStr] = Field(alias="envelopeId")
     certificate: Optional[SignVerifiedSignatureCertificate]
     recorded: StrictBool = Field(description="The revision this signature closed is one we recorded")
-    __properties: ClassVar[List[str]] = ["intact", "valid", "trusted", "permitted", "kind", "field", "name", "email", "timestamp", "role", "level", "identification", "envelopeId", "certificate", "recorded"]
+    __properties: ClassVar[List[str]] = ["intact", "valid", "trusted", "permitted", "kind", "signedWith", "field", "name", "email", "timestamp", "role", "level", "identification", "envelopeId", "certificate", "recorded"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['recipient', 'seal', 'timestamp', 'other']):
             raise ValueError("must be one of enum values ('recipient', 'seal', 'timestamp', 'other')")
+        return value
+
+    @field_validator('signed_with')
+    def signed_with_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['recipient', 'platform']):
+            raise ValueError("must be one of enum values ('recipient', 'platform')")
         return value
 
     model_config = ConfigDict(
@@ -95,6 +106,11 @@ class SignVerifiedSignature(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of certificate
         if self.certificate:
             _dict['certificate'] = self.certificate.to_dict()
+        # set to None if signed_with (nullable) is None
+        # and model_fields_set contains the field
+        if self.signed_with is None and "signed_with" in self.model_fields_set:
+            _dict['signedWith'] = None
+
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -152,6 +168,7 @@ class SignVerifiedSignature(BaseModel):
             "trusted": obj.get("trusted"),
             "permitted": obj.get("permitted"),
             "kind": obj.get("kind"),
+            "signedWith": obj.get("signedWith"),
             "field": obj.get("field"),
             "name": obj.get("name"),
             "email": obj.get("email"),

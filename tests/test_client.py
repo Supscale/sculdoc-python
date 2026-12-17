@@ -455,6 +455,7 @@ def placed(status: str = 'draft') -> dict[str, Any]:
 			'warnings': [],
 			'hideAnchors': True,
 			'signaturePage': 'auto',
+			'invisibleSignatures': False,
 		},
 	)
 

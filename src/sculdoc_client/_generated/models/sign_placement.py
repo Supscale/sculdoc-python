@@ -37,7 +37,8 @@ class SignPlacement(BaseModel):
     warnings: List[SignPlacementWarningsInner] = Field(description="`sign.anchor_missing`, `sign.anchor_ambiguous`, `sign.anchor_unknown`, `sign.anchor_invalid`, `sign.template_field_unknown`, `sign.fields_superseded`")
     hide_anchors: StrictBool = Field(alias="hideAnchors")
     signature_page: StrictStr = Field(alias="signaturePage")
-    __properties: ClassVar[List[str]] = ["pageSizes", "pdfFields", "anchors", "warnings", "hideAnchors", "signaturePage"]
+    invisible_signatures: StrictBool = Field(description="The document declares PDF/UA (or was rendered in the `accessible` profile): it is signed without visible marks, to keep it accessible; the fields placed are not drawn, the signatures are listed on the page of signatures and in the verification", alias="invisibleSignatures")
+    __properties: ClassVar[List[str]] = ["pageSizes", "pdfFields", "anchors", "warnings", "hideAnchors", "signaturePage", "invisibleSignatures"]
 
     @field_validator('signature_page')
     def signature_page_validate_enum(cls, value):
@@ -126,7 +127,8 @@ class SignPlacement(BaseModel):
             "anchors": [SignPlacementAnchorsInner.from_dict(_item) for _item in obj["anchors"]] if obj.get("anchors") is not None else None,
             "warnings": [SignPlacementWarningsInner.from_dict(_item) for _item in obj["warnings"]] if obj.get("warnings") is not None else None,
             "hideAnchors": obj.get("hideAnchors"),
-            "signaturePage": obj.get("signaturePage")
+            "signaturePage": obj.get("signaturePage"),
+            "invisibleSignatures": obj.get("invisibleSignatures")
         })
         return _obj
 

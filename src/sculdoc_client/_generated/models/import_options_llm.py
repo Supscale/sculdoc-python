@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,14 +27,14 @@ class ImportOptionsLlm(BaseModel):
     """
     ImportOptionsLlm
     """ # noqa: E501
-    model: StrictStr
+    model: StrictStr = Field(description="The model of the organization when the import was asked (`opus`: with its own provider)")
     __properties: ClassVar[List[str]] = ["model"]
 
     @field_validator('model')
     def model_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['sonnet', 'haiku']):
-            raise ValueError("must be one of enum values ('sonnet', 'haiku')")
+        if value not in set(['sonnet', 'haiku', 'opus']):
+            raise ValueError("must be one of enum values ('sonnet', 'haiku', 'opus')")
         return value
 
     model_config = ConfigDict(

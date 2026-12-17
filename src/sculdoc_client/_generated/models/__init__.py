@@ -143,6 +143,7 @@ from sculdoc_client._generated.models.sign_preset import SignPreset
 from sculdoc_client._generated.models.sign_recipient import SignRecipient
 from sculdoc_client._generated.models.sign_recipient_appearance import SignRecipientAppearance
 from sculdoc_client._generated.models.sign_recipient_attestation import SignRecipientAttestation
+from sculdoc_client._generated.models.sign_recipient_identity import SignRecipientIdentity
 from sculdoc_client._generated.models.sign_recipient_input import SignRecipientInput
 from sculdoc_client._generated.models.sign_recipient_status import SignRecipientStatus
 from sculdoc_client._generated.models.sign_recipient_update import SignRecipientUpdate

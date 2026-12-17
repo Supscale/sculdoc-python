@@ -172,6 +172,7 @@ __all__ = [
     "SignRecipient",
     "SignRecipientAppearance",
     "SignRecipientAttestation",
+    "SignRecipientIdentity",
     "SignRecipientInput",
     "SignRecipientStatus",
     "SignRecipientUpdate",
@@ -380,6 +381,7 @@ from sculdoc_client._generated.models.sign_preset import SignPreset as SignPrese
 from sculdoc_client._generated.models.sign_recipient import SignRecipient as SignRecipient
 from sculdoc_client._generated.models.sign_recipient_appearance import SignRecipientAppearance as SignRecipientAppearance
 from sculdoc_client._generated.models.sign_recipient_attestation import SignRecipientAttestation as SignRecipientAttestation
+from sculdoc_client._generated.models.sign_recipient_identity import SignRecipientIdentity as SignRecipientIdentity
 from sculdoc_client._generated.models.sign_recipient_input import SignRecipientInput as SignRecipientInput
 from sculdoc_client._generated.models.sign_recipient_status import SignRecipientStatus as SignRecipientStatus
 from sculdoc_client._generated.models.sign_recipient_update import SignRecipientUpdate as SignRecipientUpdate

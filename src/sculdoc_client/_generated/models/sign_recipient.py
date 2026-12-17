@@ -25,6 +25,7 @@ from sculdoc_client._generated.models.sign_level import SignLevel
 from sculdoc_client._generated.models.sign_phone_source import SignPhoneSource
 from sculdoc_client._generated.models.sign_recipient_appearance import SignRecipientAppearance
 from sculdoc_client._generated.models.sign_recipient_attestation import SignRecipientAttestation
+from sculdoc_client._generated.models.sign_recipient_identity import SignRecipientIdentity
 from sculdoc_client._generated.models.sign_recipient_status import SignRecipientStatus
 from sculdoc_client._generated.models.sign_role import SignRole
 from sculdoc_client._generated.models.sign_verification_kind import SignVerificationKind
@@ -55,11 +56,12 @@ class SignRecipient(BaseModel):
     decline_reason: Optional[StrictStr] = Field(alias="declineReason")
     identification: Optional[StrictStr] = Field(description="Once signed: the link e-mailed (`email-link`), in person (`in-person`, identity attested by an operator), or the signing URL opened by the application of the sender (`sender-app`); then the one-time codes entered first: `+email-otp` (by e-mail, session 76), `+sms-otp` (by SMS)", json_schema_extra={"examples": ["email-link+sms-otp"]})
     otp_blocked: StrictBool = Field(description="Too many wrong one-time codes: the recipient waits for the sender to unblock them (POST …/otp/unblock)", alias="otpBlocked")
+    identity: Optional[SignRecipientIdentity] = None
     attestation: Optional[SignRecipientAttestation]
     appearance: Optional[SignRecipientAppearance]
     reassigned_at: Optional[datetime] = Field(description="When the address was last corrected", alias="reassignedAt")
     next_reminder_at: Optional[datetime] = Field(description="The next automatic reminder, if any", alias="nextReminderAt")
-    __properties: ClassVar[List[str]] = ["id", "key", "name", "email", "phone", "role", "routingOrder", "level", "verifications", "phoneSource", "status", "sentAt", "viewedAt", "consentedAt", "signedAt", "declinedAt", "declineReason", "identification", "otpBlocked", "attestation", "appearance", "reassignedAt", "nextReminderAt"]
+    __properties: ClassVar[List[str]] = ["id", "key", "name", "email", "phone", "role", "routingOrder", "level", "verifications", "phoneSource", "status", "sentAt", "viewedAt", "consentedAt", "signedAt", "declinedAt", "declineReason", "identification", "otpBlocked", "identity", "attestation", "appearance", "reassignedAt", "nextReminderAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,6 +102,9 @@ class SignRecipient(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of identity
+        if self.identity:
+            _dict['identity'] = self.identity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of attestation
         if self.attestation:
             _dict['attestation'] = self.attestation.to_dict()
@@ -156,6 +161,11 @@ class SignRecipient(BaseModel):
         if self.identification is None and "identification" in self.model_fields_set:
             _dict['identification'] = None
 
+        # set to None if identity (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity is None and "identity" in self.model_fields_set:
+            _dict['identity'] = None
+
         # set to None if attestation (nullable) is None
         # and model_fields_set contains the field
         if self.attestation is None and "attestation" in self.model_fields_set:
@@ -207,6 +217,7 @@ class SignRecipient(BaseModel):
             "declineReason": obj.get("declineReason"),
             "identification": obj.get("identification"),
             "otpBlocked": obj.get("otpBlocked"),
+            "identity": SignRecipientIdentity.from_dict(obj["identity"]) if obj.get("identity") is not None else None,
             "attestation": SignRecipientAttestation.from_dict(obj["attestation"]) if obj.get("attestation") is not None else None,
             "appearance": SignRecipientAppearance.from_dict(obj["appearance"]) if obj.get("appearance") is not None else None,
             "reassignedAt": obj.get("reassignedAt"),
